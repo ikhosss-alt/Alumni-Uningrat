@@ -1,20 +1,41 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Portal Alumni UNINGRAT
 
-# Run and deploy your AI Studio app
+Aplikasi tracer study alumni sederhana yang kini disusun memakai **PHP**, **CSS**, dan **JavaScript** tanpa React, Vite, Node.js, atau TypeScript.
 
-This contains everything you need to run your app locally.
+## Fitur
 
-View your app in AI Studio: https://ai.studio/apps/f11f55fc-c601-4f43-8176-1c80f5c53513
+- Beranda portal alumni.
+- Login admin dan alumni berbasis session PHP.
+- Registrasi akun alumni.
+- Dashboard admin untuk melihat statistik, mencari data alumni, mencetak laporan, dan menghapus alumni.
+- Dashboard alumni untuk melihat profil, mengisi tracer study, dan melihat hasil analisis forward chaining.
+- Database SQLite otomatis dibuat di `data/alumni_uningrat.sqlite`.
 
-## Run Locally
+## Struktur Folder
 
-**Prerequisites:**  Node.js
+```text
+assets/
+  css/style.css      # Tampilan aplikasi
+  js/app.js          # Interaksi browser sederhana
+config/
+  database.php       # Koneksi, migrasi, dan seed database SQLite
+includes/
+  helpers.php        # Helper session, flash, query, dan forward chaining
+  table-alumni.php   # Tabel data alumni untuk dashboard/laporan
+index.php            # Front controller aplikasi PHP
+```
 
+## Cara Menjalankan Lokal
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+**Prasyarat:** PHP 8.1+ dengan ekstensi PDO SQLite.
+
+```bash
+php -S localhost:8000
+```
+
+Buka `http://localhost:8000` di browser.
+
+## Akun Admin Default
+
+- Username: `admin`
+- Password: `admin123`
